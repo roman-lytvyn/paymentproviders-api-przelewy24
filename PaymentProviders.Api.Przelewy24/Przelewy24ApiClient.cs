@@ -27,6 +27,7 @@ public sealed partial class Przelewy24ApiClient
 		HttpMessageHandler transportHandler = new Przelewy24AuthHandler(settings, innerHandler ?? new HttpClientHandler());
 		var handler = logger != null ? new HttpLoggingHandler(logger, transportHandler) : transportHandler;
 		var httpClient = new HttpClient(handler) { BaseAddress = new Uri(settings.Address) };
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.Przelewy24", typeof(Przelewy24ApiClient).Assembly.GetName().Version?.ToString(3)));
 		httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
