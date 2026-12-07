@@ -11,7 +11,7 @@ public class PaymentMethodsListResponse
 
     /// <summary>List of agreements</summary>
     [JsonProperty("agreements")]
-    public List<object>? Agreements { get; set; }
+    public List<dynamic>? Agreements { get; set; }
 
     [JsonProperty("responseCode")]
     public string? ResponseCode { get; set; }

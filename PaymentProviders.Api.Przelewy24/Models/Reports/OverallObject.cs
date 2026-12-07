@@ -22,8 +22,8 @@ public class OverallObject
     public List<BatchObject>? Details { get; set; }
 
     [JsonProperty("description")]
-    public object? Description { get; set; }
+    public dynamic? Description { get; set; }
 
     [JsonProperty("enum")]
-    public object? Enum { get; set; }
+    public dynamic? Enum { get; set; }
 }

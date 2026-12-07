@@ -11,9 +11,9 @@ public class DataBatchDetailsObject
 
     /// <summary>List of transactions.</summary>
     [JsonProperty("transactions")]
-    public List<object>? Transactions { get; set; }
+    public List<dynamic>? Transactions { get; set; }
 
     /// <summary>List of refunds.</summary>
     [JsonProperty("refunds")]
-    public List<object>? Refunds { get; set; }
+    public List<dynamic>? Refunds { get; set; }
 }
