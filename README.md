@@ -1,93 +1,251 @@
-# przelewy24
+# Przelewy24 API client for .NET
 
-PaymentProviders.Api.Przelewy24: .NET client for the Przelewy24 API, built on PaymentProviders.Api.Core.
+[![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fprzelewy24?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/przelewy24/-/pipelines)
+[![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fprzelewy24?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/przelewy24/-/pipelines)
+[![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Przelewy24)](https://www.nuget.org/packages/PaymentProviders.Api.Przelewy24)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.Przelewy24)](https://www.nuget.org/packages/PaymentProviders.Api.Przelewy24)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/przelewy24/-/blob/main/LICENSE)
 
-## Getting started
+A typed client for the Przelewy24 API: transactions, refunds, payment methods, reports, BLIK and card payments.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.lytvyn.org/payments/api/przelewy24.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.lytvyn.org/payments/api/przelewy24/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **Requests authenticated.** The client signs in with your POS id and API key (HTTP Basic) and picks the sandbox or the production server.
+- **No exceptions for API errors.** Every call returns a response that holds either the result or Przelewy24's error.
+- **Signing included.** `Przelewy24Signature` computes the `sign` checksum of requests and `Przelewy24WebhookVerifier` checks notifications.
+- **Runs almost anywhere.** Targets `netstandard2.0` and `net10.0`.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```shell
+dotnet add package PaymentProviders.Api.Przelewy24
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Quick start
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Register a transaction. The `sign` is the SHA-384 checksum of the session id, merchant id, amount (in grosz), currency and the CRC key of the shop:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```csharp
+using PaymentProviders.Api.Przelewy24;
+using PaymentProviders.Api.Przelewy24.Models;
+using PaymentProviders.Api.Przelewy24.Signing;
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+var p24 = Przelewy24ApiClient.Create(posId, apiKey);
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+var sessionId = Guid.NewGuid().ToString();
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+var registered = await p24.Transactions.RegisterAsync(new TransactionRequestBody1
+{
+    MerchantId = merchantId,
+    PosId = posId,
+    SessionId = sessionId,
+    Amount = 1000,
+    Currency = "PLN",
+    Description = "Order 1001",
+    Email = "jane.doe@example.com",
+    Country = "PL",
+    UrlReturn = "https://shop.example.com/return",
+    UrlStatus = "https://shop.example.com/p24/notifications",
+    Sign = Przelewy24Signature.ForRegistration(sessionId, merchantId, 1000, "PLN", crc)
+});
+
+if (registered.IsSuccess)
+    Console.WriteLine($"https://sandbox.przelewy24.pl/trnRequest/{registered.Value!.Data!.Token}");
+```
+
+`Create` calls the sandbox unless you pass `Przelewy24Environment.Production`. Send the customer to `https://secure.przelewy24.pl/trnRequest/{token}` on production. Create the client once and share it.
+
+## Common tasks
+
+### Verify a transaction
+
+After the notification arrives, confirm the transaction. Without it the money is not settled:
+
+```csharp
+var verified = await p24.Transactions.VerifyAsync(new TransactionVerificationBody
+{
+    MerchantId = merchantId,
+    PosId = posId,
+    SessionId = sessionId,
+    Amount = 1000,
+    Currency = "PLN",
+    OrderId = orderId,
+    Sign = Przelewy24Signature.ForVerification(sessionId, orderId, 1000, "PLN", crc)
+});
+
+if (verified.IsSuccess)
+    Console.WriteLine(verified.Value!.Data!.Status);
+```
+
+### Look up a transaction
+
+```csharp
+var transaction = await p24.Transactions.GetBySessionIdAsync(sessionId);
+
+if (transaction.IsSuccess)
+    Console.WriteLine(transaction.Value!.Data!.Status);
+```
+
+### Refund a transaction
+
+```csharp
+var refund = await p24.Transactions.RefundAsync(new TransactionRefundJsonRequestBody
+{
+    RequestId = Guid.NewGuid().ToString(),
+    RefundsUuid = Guid.NewGuid().ToString(),
+    UrlStatus = "https://shop.example.com/p24/refunds",
+    Refunds = new List<RefundRequestArrayDataBasic>
+    {
+        new() { OrderId = orderId, SessionId = sessionId, Amount = 500, Description = "Return of item 2" }
+    }
+});
+
+var refunds = await p24.Refunds.GetByOrderIdAsync(orderId.ToString());
+```
+
+### List payment methods
+
+```csharp
+var methods = await p24.PaymentMethods.ListAsync("en");
+
+if (methods.IsSuccess)
+{
+    foreach (var method in methods.Value!.Data!)
+        Console.WriteLine($"{method.Id}: {method.Name}");
+}
+```
+
+### Charge a BLIK code
+
+Register the transaction first, then charge the six-digit code with the token you received:
+
+```csharp
+var charge = await p24.Blik.ChargeByCodeAsync(new RecurringParams
+{
+    Token = registered.Value!.Data!.Token,
+    BlikCode = "777123"
+});
+```
+
+### List BLIK aliases and read card details
+
+```csharp
+var aliases = await p24.Blik.ListAliasesByEmailAsync("jane.doe@example.com");
+var info = await p24.Cards.GetInfoAsync(orderId.ToString());
+```
+
+### Read reports
+
+```csharp
+var history = await p24.Reports.HistoryAsync(new ReportsHistoryOptions { DateFrom = "20260101", DateTo = "20260131" });
+```
+
+### Check the credentials
+
+```csharp
+var access = await p24.Access.TestAsync();
+```
+
+## Handling responses
+
+Calls return `Przelewy24Response<T>`.
+
+| Member | Meaning |
+|---|---|
+| `IsSuccess` | `true` when Przelewy24 accepted the request |
+| `StatusCode` | HTTP status code of the answer |
+| `Value` | the answer, `null` when the call failed |
+| `Error` | what Przelewy24 reported (`Code` and `Message`), `null` when the call succeeded |
+
+```csharp
+var response = await p24.Transactions.GetBySessionIdAsync(sessionId);
+
+if (!response.IsSuccess)
+    Console.WriteLine($"{response.StatusCode}: {response.Error}");
+```
+
+A call that is answered with something other than an error document, or whose body cannot be read, is reported the same
+way: `Error.Text` holds the text of the answer.
+
+## Cancellation and client settings
+
+Every call takes an optional `CancellationToken`:
+
+```csharp
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var found = await p24.Transactions.GetBySessionIdAsync(sessionId, cancellationToken: timeout.Token);
+```
+
+The environment, the address and the request timeout are settings. The second argument of the constructor takes a
+logger and the third takes your own `HttpMessageHandler`, for example for a proxy:
+
+```csharp
+var client = new Przelewy24ApiClient(new Przelewy24ApiSettings
+{
+    PosId = posId,
+    ApiKey = apiKey,
+    Environment = Przelewy24Environment.Production,
+    Timeout = TimeSpan.FromSeconds(30)
+}, innerHandler: new HttpClientHandler { Proxy = proxy });
+```
+
+## Webhooks
+
+Przelewy24 posts a JSON notification to the `urlStatus` of the transaction. If you do not verify the transaction, it
+sends the notification again after 3, 5, 15, 30, 60, 150 and 450 minutes. The `sign` field is a SHA-384 checksum that
+includes the CRC key of the shop. Check it before you trust the body, then verify the transaction:
+
+```csharp
+using PaymentProviders.Api.Przelewy24.Webhooks;
+
+var verifier = new Przelewy24WebhookVerifier(crc);
+
+app.MapPost("/p24/notifications", async (HttpRequest request) =>
+{
+    using var reader = new StreamReader(request.Body);
+    var body = await reader.ReadToEndAsync();
+
+    if (!verifier.VerifyPayment(body))
+        return Results.Unauthorized();
+
+    // Read sessionId, orderId and amount from the body, then call Transactions.VerifyAsync.
+    return Results.Ok();
+});
+```
+
+Use `VerifyRefund` for the notification of a refund.
+
+## Logging
+
+Implement [`IApiLogger`](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
+to see every request and response:
+
+```csharp
+using PaymentProviders.Api.Core;
+
+public class ConsoleApiLogger : IApiLogger
+{
+    public Task LogAsync(ApiLogItem item)
+    {
+        Console.WriteLine($"{item.Request?.Method} {item.Request?.Uri} -> {(int?)item.Response?.StatusCode} in {item.Duration.TotalMilliseconds:F0} ms");
+        return Task.CompletedTask;
+    }
+}
+```
+
+```csharp
+var p24 = new Przelewy24ApiClient(settings, new ConsoleApiLogger());
+```
+
+> **Careful:** headers and bodies contain your credentials and your customers' data. Do not write them to logs as they are.
+
+## Running the tests
+
+The unit tests need no Przelewy24 account:
+
+```
+dotnet test PaymentProviders.Api.Przelewy24.UnitTests
+```
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+[MIT](LICENSE)
