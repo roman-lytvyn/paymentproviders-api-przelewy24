@@ -58,6 +58,7 @@ public class TransactionSplitPayment
     public string? Phone { get; set; }
 
     /// <summary>One of the following language codes compliant with ISO 639-1: bg, cs, de, en, es, fr, hr, hu, it, nl, pl, pt, se, sk, ro</summary>
+    /// <seealso cref="PaymentLanguage"/>
     [JsonProperty("language")]
     public string? Language { get; set; }
 

@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.Przele
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.Przelewy24.UnitTests", "PaymentProviders.Api.Przelewy24.UnitTests\PaymentProviders.Api.Przelewy24.UnitTests.csproj", "{59ABF4B8-D231-582A-9B7D-AC32F76CC33B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.Przelewy24.IntegrationTests", "PaymentProviders.Api.Przelewy24.IntegrationTests\PaymentProviders.Api.Przelewy24.IntegrationTests.csproj", "{910F034D-636A-43CF-8CD1-F70D891AB0F9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{59ABF4B8-D231-582A-9B7D-AC32F76CC33B}.Release|x64.Build.0 = Release|Any CPU
 		{59ABF4B8-D231-582A-9B7D-AC32F76CC33B}.Release|x86.ActiveCfg = Release|Any CPU
 		{59ABF4B8-D231-582A-9B7D-AC32F76CC33B}.Release|x86.Build.0 = Release|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Debug|x64.Build.0 = Debug|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Debug|x86.Build.0 = Debug|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Release|x64.ActiveCfg = Release|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Release|x64.Build.0 = Release|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Release|x86.ActiveCfg = Release|Any CPU
+		{910F034D-636A-43CF-8CD1-F70D891AB0F9}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

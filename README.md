@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fprzelewy24?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/przelewy24/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fprzelewy24?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/przelewy24/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Fprzelewy24%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/przelewy24/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Przelewy24)](https://www.nuget.org/packages/PaymentProviders.Api.Przelewy24)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.Przelewy24)](https://www.nuget.org/packages/PaymentProviders.Api.Przelewy24)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/przelewy24/-/blob/main/LICENSE)
@@ -245,6 +246,21 @@ The unit tests need no Przelewy24 account:
 ```
 dotnet test PaymentProviders.Api.Przelewy24.UnitTests
 ```
+
+The integration tests call the Przelewy24 sandbox. Provide the POS id, the API key and the CRC key of a sandbox account through the
+P24_POS_ID, P24_API_KEY and P24_CRC environment variables (or a JSON file with posId, apiKey and crc members, named by
+P24_KEY_FILE) and run:
+
+```
+dotnet test PaymentProviders.Api.Przelewy24.IntegrationTests
+```
+
+Without these values the tests are skipped. The webhook test additionally needs WEBHOOK_INBOX_URL and
+WEBHOOK_INBOX_TOKEN: it registers a transaction whose `urlStatus` points at a public inbox. Przelewy24 sends the
+notification only after a payer has paid, so the test waits for it only when P24_PAYER_PRESENT is set.
+
+Every endpoint of the client is called, or listed with the reason in SandboxLimits.cs; the run writes
+endpoints.txt with one line per endpoint, and the endpoints badge above is built from it.
 
 ## License
 

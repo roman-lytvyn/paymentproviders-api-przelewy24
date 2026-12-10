@@ -6,6 +6,7 @@ namespace PaymentProviders.Api.Przelewy24.Models;
 public class HistoryDataObject
 {
     /// <summary>Possible values: <c>batch</c>, <c>refund</c>, <c>transaction</c>.</summary>
+    /// <seealso cref="ReportObjectType"/>
     [JsonProperty("type")]
     public string? Type { get; set; }
 

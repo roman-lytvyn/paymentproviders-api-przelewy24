@@ -32,6 +32,19 @@ public class RequestTests
 	}
 
 	[Test]
+	public async Task SendsTheOptionsOfAReportAsQueryParameters()
+	{
+		var stub = new StubHandler();
+
+		await stub.Client().Reports.HistoryAsync(new ReportsHistoryOptions { DateFrom = "20260101", DateTo = "20260115", Type = ReportObjectType.Refund });
+		await stub.Client().PaymentMethods.ListAsync(PaymentLanguage.Polish, new PaymentMethodsListOptions { Amount = 100, Currency = "PLN" });
+
+		Assert.That(stub.Requests[0].RequestUri!.Query, Is.EqualTo("?dateFrom=20260101&dateTo=20260115&type=refund"));
+		Assert.That(stub.Requests[1].RequestUri!.AbsolutePath, Is.EqualTo("/api/v1/payment/methods/pl"));
+		Assert.That(stub.Requests[1].RequestUri!.Query, Is.EqualTo("?amount=100&currency=PLN"));
+	}
+
+	[Test]
 	public async Task ReturnsTheErrorWithoutThrowing()
 	{
 		var stub = new StubHandler(_ => StubHandler.Json(HttpStatusCode.Unauthorized, "{\"error\":\"Incorrect authentication\",\"code\":401}"));

@@ -14,5 +14,5 @@ public sealed partial class PaymentMethodsService
 
     /// <summary>Payment Methods. The method returns a list of available payment methods.</summary>
     public Task<Przelewy24Response<PaymentMethodsListResponse>> ListAsync(string lang, PaymentMethodsListOptions? options = null, Przelewy24RequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.PaymentMethodsApi.List(lang, Przelewy24Query.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.PaymentMethodsApi.List(lang, Przelewy24Query.From(Przelewy24Queries.From(options)).Values, _transport.Headers(requestOptions), cancellationToken));
 }
