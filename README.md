@@ -22,7 +22,12 @@ dotnet add package PaymentProviders.Api.Przelewy24
 
 ## Quick start
 
-Register a transaction. The `sign` is the SHA-384 checksum of the session id, merchant id, amount (in grosz), currency and the CRC key of the shop:
+1. Sign in to the [Przelewy24 sandbox panel](https://sandbox.przelewy24.pl/panel) (production:
+   https://panel.przelewy24.pl/).
+2. Open My data > Account settings. The shop id (`posId`, same as the merchant id), the CRC key and the API key are
+   there. See the [Przelewy24 docs](https://developers.przelewy24.pl/).
+3. Register a transaction. The `sign` is the SHA-384 checksum of the session id, merchant id, amount (in grosz),
+   currency and the CRC key of the shop:
 
 ```csharp
 using PaymentProviders.Api.Przelewy24;
