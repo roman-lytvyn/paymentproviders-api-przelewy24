@@ -267,6 +267,12 @@ notification only after a payer has paid, so the test waits for it only when P24
 Every endpoint of the client is called, or listed with the reason in SandboxLimits.cs; the run writes
 endpoints.txt with one line per endpoint, and the endpoints badge above is built from it.
 
+## Test coverage
+
+The client is covered by unit tests only. Its endpoints were not exercised against a live sandbox, and receiving real
+webhooks was not verified, because Przelewy24 requires a registered business and an activation payment before a sandbox is provided. Request and response models follow the provider's published API
+specification, so expect to find differences when you run it against a real account, and please report them.
+
 ## License
 
 [MIT](LICENSE)
