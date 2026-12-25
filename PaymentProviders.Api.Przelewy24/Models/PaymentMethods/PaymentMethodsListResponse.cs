@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Przelewy24.Transport;
 
 namespace PaymentProviders.Api.Przelewy24.Models;
 
@@ -10,8 +11,8 @@ public class PaymentMethodsListResponse
     public List<PaymentMethodsResponseMethod>? Data { get; set; }
 
     /// <summary>List of agreements</summary>
-    [JsonProperty("agreements")]
-    public List<dynamic>? Agreements { get; set; }
+    [JsonProperty("agreements", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Agreements { get; set; }
 
     [JsonProperty("responseCode")]
     public string? ResponseCode { get; set; }

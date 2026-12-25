@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Przelewy24.Transport;
 
 namespace PaymentProviders.Api.Przelewy24.Models;
 
@@ -23,8 +24,10 @@ public class OverallObject
     public List<BatchObject>? Details { get; set; }
 
     [JsonProperty("description")]
-    public dynamic? Description { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Description { get; set; }
 
     [JsonProperty("enum")]
-    public dynamic? Enum { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Enum { get; set; }
 }
